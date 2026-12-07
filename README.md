@@ -86,24 +86,22 @@ Distances are measured to the line on the home side. NM means nautical mile (1.8
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction TB
     [*] --> NO_FIX
     NO_FIX --> SAFE: good fix
     SAFE --> CAUTION: ≤ 5 NM
-    CAUTION --> WARNING: ≤ 2 NM or ≤ 30 min to cross
-    WARNING --> DANGER: ≤ 0.5 NM or ≤ 10 min to cross
-    DANGER --> CROSSED: on the foreign side
-    CROSSED --> DANGER: back on the home side
-
-    DANGER --> WARNING: +0.2 NM margin for 30 s
-    WARNING --> CAUTION: +0.2 NM margin for 30 s
-    CAUTION --> SAFE: +0.2 NM margin for 30 s
-
-    SAFE --> NO_FIX: no fix for 60 s
-    CAUTION --> NO_FIX: no fix for 60 s
-    WARNING --> NO_FIX: no fix for 60 s
-    DANGER --> NO_FIX: no fix for 60 s
-    CROSSED --> NO_FIX: no fix for 60 s
+    CAUTION --> WARNING: ≤ 2 NM / ≤ 30 min
+    WARNING --> DANGER: ≤ 0.5 NM / ≤ 10 min
+    DANGER --> CROSSED: foreign side
+    CROSSED --> DANGER: back home
+    DANGER --> WARNING: margin held 30 s
+    WARNING --> CAUTION: margin held 30 s
+    CAUTION --> SAFE: margin held 30 s
+    note right of NO_FIX
+        Any state drops to NO_FIX
+        after 60 s without a fix.
+        It is never shown as SAFE.
+    end note
 ```
 
 The state can escalate several levels in one fix; for example, a fast boat can go from SAFE
