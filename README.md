@@ -26,17 +26,17 @@ it to users.
 
 ```mermaid
 flowchart TB
-    subgraph Build["☁️ Build time · GitHub Actions"]
+    subgraph Build["Build time · GitHub Actions"]
         direction TB
         T["Treaty coordinates<br/>(1974 + 1976 IMBL, UN DOALOS)"] --> P["Border pack JSON<br/>borderpack.v1"]
         P --> V{"Validator<br/>schema · checksum ·<br/>self-intersection"}
         V -- pass --> APK["Android APK<br/>(pack bundled inside)"]
-        V -- fail --> X["❌ CI fails"]
+        V -- fail --> X["CI fails"]
     end
 
     APK -. "install once<br/>(Play / sideload / Bluetooth share)" .-> Phone
 
-    subgraph Phone["📱 Phone at sea · fully offline"]
+    subgraph Phone["Phone at sea · fully offline"]
         direction TB
         GPS["GNSS chip<br/>GPS · NavIC · GLONASS"] --> FS["Foreground service<br/>(survives screen off)"]
         FS --> Core
@@ -46,7 +46,7 @@ flowchart TB
         end
         Pack[("Border pack<br/>on device")] --> G
         E --> UI["Status screen<br/>colour · NM · ETA"]
-        E --> AL["🔊 Alarm<br/>sound + vibration,<br/>ignores silent mode"]
+        E --> AL["Alarm<br/>sound + vibration,<br/>ignores silent mode"]
         E --> LOG[("Voyage log<br/>on device")]
     end
 ```
@@ -72,7 +72,7 @@ sequenceDiagram
     Eng->>Eng: thresholds + hysteresis → new state (FR-ALR-02…04)
     Eng-->>Out: state changed?
     alt escalated
-        Out->>Out: 🔊 alarm until acknowledged
+        Out->>Out: alarm until acknowledged
     else same / de-escalated
         Out->>Out: update screen only
     end
